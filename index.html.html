@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Scrapbook</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  /* Bottom photos – slightly side */
+
+.p6{ top:30%; left:80%; transform:rotate(8deg); }
+/* Bottom photos – slightly side */
+.p3 {
+  transform: rotate(-6deg) translateX(-10px);
+}
+
+.p5 {
+  transform: rotate(7deg) translateX(12px);
+}
+.photo{
+  z-index:1;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.photo:hover,
+.photo:active{
+  z-index:20;
+  transform: scale(1.1) rotate(0deg);
+  box-shadow: 0 25px 40px rgba(0,0,0,0.35);
+}
+.photo:hover .tape{
+  opacity:0.8;
+}
+/* SAME TYPE – SAME STYLE – JUST NEW POSITIONS */
+
+.p1 { top: 5%;  left: 30%; transform: rotate(-6deg); }
+.p2 { top: 25%; left: 30%; transform: rotate(4deg); }
+.p3 { top: 45%; left: 42%; transform: rotate(-3deg); }
+
+/* THESE TWO FILL THE EMPTY SPACE */
+.p4 { top: 15%; left: 55%; transform: rotate(5deg); }
+.p5 { top: 40%; left: 55%; transform: rotate(-4deg); }
+  /* SCRAPBOOK SLIDE */
+.scrapbook{
+  position:relative;
+  width:100%;
+  height:80vh;
+  margin-top:20px;
+}
+.story{
+  margin:2px 0;
+  line-height:1.4;
+    /* tighter line spacing */
+  font-size:1.05rem;
+  margin:-12px 0;         /* ↓ reduces gap between lines */
+  opacity:0;
+  transition: opacity 1s ease;
+}
+
+
+/* PHOTO BASE */
+.photo{
+  position:absolute;
+  width:220px;
+  background:#fff;
+  padding:10px;
+  box-shadow:0 15px 25px rgba(0,0,0,0.2);
+  border-radius:8px;
+}
+
+.photo img{
+  width:100%;
+  border-radius:6px;
+}
+
+/* TAPE */
+.tape{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%) rotate(-5deg);
+  width:60px;
+  height:20px;
+  background:rgba(255,255,255,0.6);
+  border:1px solid #ddd;
+  box-shadow:0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* INDIVIDUAL POSITIONS */
+.p1{ top:5%; left:10%; transform:rotate(-8deg); }
+.p2{ top:20%; left:35%; transform:rotate(6deg); }
+.p3{ top:8%; left:60%; transform:rotate(-3deg); }
+.p4{ top:45%; left:20%; transform:rotate(5deg); }
+.p5{ top:50%; left:55%; transform:rotate(-6deg); }
+/* BODY */
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(#fdeff4,#fff);
+  color:#333;
+  overflow:hidden;
+  height:100vh;
+}
+
+/* HEARTS & SPARKLES */
+.hearts, .sparkles{
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none; /* hide by default */
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px;
+  box-sizing:border-box;
+  opacity:0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index:2;
+}
+
+.slide.active{
+  display:flex; /* show active slide */
+  opacity:1;
+  transform: translateY(0);
+}
+
+
+/* TITLE */
+.title{
+  font-size:3rem;
+  font-family:'Great Vibes', cursive;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:1.2rem;
+  margin-bottom:20px;
+  color:#555;
+}
+
+/* STORY TEXT */
+.story{
+  max-width:700px;
+  line-height:1.8;
+  font-size:1.1rem;
+  margin-top:15px;
+  opacity:0;
+  transition: opacity 1s ease;
+}
+
+/* SHOW STORY AFTER SLIDE */
+.slide.active .story{
+  opacity:1;
+  transition-delay:0.3s;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:30px;
+  padding:12px 28px;
+  background:#ff9ab5;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:1rem;
+  transition: all 0.3s ease;
+}
+
+.btn:hover{
+  transform: scale(1.1);
+  background:#ff7fa1;
+}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.gallery img{
+  width:220px;
+  margin:10px;
+  border-radius:16px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* SMOOTH */
+html{
+  scroll-behavior:smooth;
+}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="mp.3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  window.addEventListener('click', () => {
+    const music = document.getElementById('bgMusic');
+    music.play();
+  });
+</script>
+
+<!-- HEARTS AND SPARKLES -->
+<div class="hearts"></div>
+<div class="sparkles"></div>
+
+
+<section class="slide active">
+  <h1 class="title">Before We Begin</h1>
+  <p class="story">This isn’t just a gift.</p>
+  <p class="story">It’s the story of us,</p>
+  <p class="story">written quietly between years,</p>
+  <p class="story">between losing, waiting, and finding.</p>
+
+  <p class="story">If you want to read our story,</p>
+  <p class="story">turn the page gently.</p>
+
+  <button class="btn" onclick="nextSlide()">Begin →</button>
+</section>
+
+<section class="slide">
+ <h1 class="title">It Was Always You</h1> 
+ <p class="story">It was always you.</p>
+   <p class="story">From the days when we didn’t know what friendship could mean,</p>
+    <p class="story">from second class benches and childish mischief,</p> 
+    <p class="story">from ink-stained fingers and laughter that echoed through corridors.</p> 
+    <p class="story"></p>
+    <p class="story">We sat on the stage, in the middle,</p> 
+    <p class="story">thinking the world was small enough to fit into a classroom.</p>
+     <p class="story">Back then, happiness didn’t need reasons.</p> 
+     <p class="story">And somehow, in every memory that still feels warm,</p>
+      <p class="story">you were there.</p>
+      <p class="story"></p>
+       <p class="story">Even when I forgot,</p> 
+      <p class="story">even when I walked away,</p>
+  <p class="story">it was always you.</p>
+
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">Where It All Began</h1>
+  <p class="story">Where it all begins again</p>
+<p class="story">is not in childhood,</p>
+<p class="story">but in a quiet moment no one noticed.</p>
+<p class="story">An empty bench.</p>
+<p class="story">A substitute period.</p>
+<p class="story">Me, sitting alone without knowing I was missing something.</p>
+<p class="story">You were laughing with others,</p>
+<p class="story">living your life,</p>
+<p class="story">and still you saw me.</p>
+<p class="story">“Come, sit with me.”</p>
+<p class="story">That’s all it took.</p>
+<p class="story">You found me in my loneliness</p>
+<p class="story">the same way you always had,</p>
+<p class="story">without questions, without blame.</p>
+<p class="story">That was the moment</p>
+<p class="story">everything started breathing again.</p>
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">Years Without You</h1>
+  <p class="story">There were years without you.</p>
+<p class="story">And the saddest part is,</p>
+<p class="story">I didn’t feel the loss when it happened.</p>
+<p class="story"></p>
+<p class="story">I let someone else decide</p>
+<p class="story">who I should stay close to.</p>
+<p class="story">I chose noise over meaning.</p>
+<p class="story">I chose ignorance over care.</p>
+<p class="story"></p>
+<p class="story">You tried to find me again.</p>
+<p class="story">And I didn’t see you.</p>
+<p class="story"></p>
+<p class="story">Now, looking back,</p>
+<p class="story">those years feel heavier than anything.</p>
+<p class="story">Because now I know,</p>
+<p class="story">life without you isn’t empty,</p>
+<p class="story">it’s unfinished.</p>
+
+<p class="story">And that realization scares me.</p>
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">Finally Us</h1>
+  <p class="story">Finally, us.</p>
+<p class="story">Not as children,</p>
+<p class="story">but as people who survived time apart.</p>
+<p class="story"></p>
+<p class="story">We changed.</p>
+<p class="story">We grew.</p>
+<p class="story">Yet somehow,</p>
+<p class="story">our minds still met at the same place.</p>
+<p class="story"></p>
+<p class="story">We talked about childhood and laughed like we were back there again.</p>
+<p class="story">Dance classes.</p>
+<p class="story">Shared passions.</p>
+<p class="story">The same spark, the same comfort,</p>
+<p class="story">even the same silly fights.</p>
+<p class="story"></p>
+<p class="story">Time didn’t erase us.</p>
+<p class="story">It just tested how real we were.</p>
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">Future Us</h1>
+  <div class="scrapbook">
+    <div class="photo p1"><span class="tape"></span><img src="pic1.jpeg"></div>
+    <div class="photo p2"><span class="tape"></span><img src="pic2.jpeg"></div>
+    <div class="photo p3"><span class="tape"></span><img src="pic3.jpeg"></div>
+    <div class="photo p4"><span class="tape"></span><img src="pic4.jpeg"></div>
+    <div class="photo p5"><span class="tape"></span><img src="pic5.jpeg"></div>
+    <div class="photo p6"><span class="tape"></span><img src="pic6.jpeg"></div>
+  </div>
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">What You Mean To Me</h1>
+  <p class="story">What you mean to me</p>
+<p class="story">is something I can’t explain without my voice shaking.</p>
+<p class="story"></p>
+<p class="story">You are the friend I lost because of my own foolishness.</p>
+<p class="story">The bond I didn’t protect when I should have.</p>
+<p class="story">The person life returned to me</p>
+<p class="story">when I was finally old enough to understand your value.</p>
+<p class="story"></p>
+<p class="story">From this year on,</p>
+<p class="story">I promise to choose you,</p>
+<p class="story">clearly, consciously, without hesitation.</p>
+<p class="story"></p>
+<p class="story">No distance.</p>
+<p class="story">No third voices.</p>
+<p class="story">No taking you for granted again.</p>
+<p class="story"></p>
+<p class="story">This time, I stay.</p>
+  <button class="btn" onclick="nextSlide()">Next →</button>
+</section>
+
+<section class="slide">
+  <h1 class="title">Always You</h1>
+ <p class="story">In the end, I understood something painfully simple.</p>
+<p class="story">It wasn’t fate that hurt us.</p>
+<p class="story">It wasn’t time.</p>
+<p class="story">It was me.</p>
+<p class="story">And still,</p>
+<p class="story">you stayed.</p>
+<p class="story">You came back.</p>
+<p class="story">You chose us again.</p>
+<p class="story">Maybe destiny had us tangled</p>
+<p class="story">long before we knew what that meant.</p>
+<p class="story">So if I ever have to answer</p>
+<p class="story">who my constant was,</p>
+<p class="story">who my mistake was,</p>
+<p class="story">and who my miracle,</p>
+<p class="story">the answer will never change:</p>
+<p class="story">Always you.</p>
+</section>
+
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function nextSlide(){
+  slides[current].classList.remove('active');
+  current++;
+
+  if(current >= slides.length){
+    current = slides.length - 1;
+  }
+
+  slides[current].classList.add('active');
+}
+
+function endStory(){
+  slides[current].classList.remove('active');
+}
+
+
+// FLOATING HEARTS
+const heartBox = document.querySelector('.hearts');
+
+setInterval(()=>{
+  const h = document.createElement('div');
+  h.innerHTML = '❤';
+  h.style.position = 'absolute';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (Math.random() * 20 + 15) + 'px'; // slightly bigger
+  h.style.opacity = Math.random() * 0.5 + 0.3; // varied opacity
+  h.style.color = '#ff7fa1';
+  h.style.animation = 'float 10s linear';
+  heartBox.appendChild(h);
+  setTimeout(()=> h.remove(), 6000);
+}, 200); // faster generation
+
+// CSS for float animation
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-20vh) rotate(360deg); }
+}`;
+document.head.appendChild(style);
+
+// OPTIONAL SPARKLES
+const sparkleBox = document.querySelector('.sparkles');
+setInterval(()=>{
+  const s = document.createElement('div');
+  s.innerHTML='✧';
+  s.style.position='absolute';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.fontSize=(Math.random()*15+8)+'px';
+  s.style.color='#fff3';
+  s.style.opacity=0.5;
+  sparkleBox.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
+},400);
+h.style.animation = 'float 10s linear';
+h.style.animation = `float ${duration}s linear`;
+
+</script>
+
+</body>
+</html>
